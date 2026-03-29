@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using ProductsApi.Models;
 
 namespace ProductsApi.Controllers
 {
@@ -7,5 +9,21 @@ namespace ProductsApi.Controllers
     [ApiController]
     public class ProductsController : ControllerBase
     {
+        private readonly ProductContext _context; //mam zmienną _context typu ProductContext, która będzie przechowywać bazę danych (poki co pusta)
+
+        public ProductsController(ProductContext context)
+        {
+
+            // context = gotowy obiekt bazy danych, który dostajesz od ASP.NET (parametr konstruktora)
+            _context = context;
+            //weź ten context, który dostałam, i zapisz go w _context, żebym mogła używać go później
+            // context istnieje tylko w konstruktorze, a z _context return await _context.Products.ToListAsync();  działa w całej klasie
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<Product>>> GetProducts()
+        {
+            return await _context.Products.ToListAsync();
+        }
     }
 }
