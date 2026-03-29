@@ -1,9 +1,9 @@
-﻿namespace ProductsApi.Models
+namespace ProductsApi.Models
 {
     public class Product
     {
-        public required int id { get; set; }
-        public bool inStock { get; set;  }
-        public string name { get; set; }
+        public int id { get; set; }
+        public bool inStock { get; set; }
+        public required string name { get; set; }
     }
 }
